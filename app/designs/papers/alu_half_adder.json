@@ -1,0 +1,123 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "Half adder",
+ "description": "S = A xor B, C = A and B",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "A",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "B",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "g3",
+    "type": "XOR",
+    "label": "",
+    "n": 2,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "out4",
+    "type": "OUTPUT",
+    "label": "S",
+    "x": 590,
+    "y": 80
+   },
+   {
+    "id": "g5",
+    "type": "AND",
+    "label": "",
+    "n": 2,
+    "x": 250,
+    "y": 190
+   },
+   {
+    "id": "out6",
+    "type": "OUTPUT",
+    "label": "C",
+    "x": 590,
+    "y": 190
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g3",
+     "i0"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g3",
+     "i1"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "g3",
+     "y"
+    ],
+    "to": [
+     "out4",
+     "a"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g5",
+     "i0"
+    ]
+   },
+   {
+    "id": "w5",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g5",
+     "i1"
+    ]
+   },
+   {
+    "id": "w6",
+    "from": [
+     "g5",
+     "y"
+    ],
+    "to": [
+     "out6",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

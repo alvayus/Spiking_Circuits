@@ -1,0 +1,220 @@
+{
+  "format": "spiking-circuits",
+  "version": 1,
+  "name": "Full adder",
+  "description": "S = A ⊕ B ⊕ Cin, Cout = A·B + Cin·(A ⊕ B)",
+  "circuit": {
+    "components": [
+      {
+        "id": "a",
+        "type": "INPUT",
+        "label": "A",
+        "x": 80,
+        "y": 100
+      },
+      {
+        "id": "b",
+        "type": "INPUT",
+        "label": "B",
+        "x": 80,
+        "y": 180
+      },
+      {
+        "id": "ci",
+        "type": "INPUT",
+        "label": "Cin",
+        "x": 80,
+        "y": 300
+      },
+      {
+        "id": "x1",
+        "type": "XOR",
+        "label": "XOR1",
+        "x": 240,
+        "y": 120,
+        "n": 2
+      },
+      {
+        "id": "x2",
+        "type": "XOR",
+        "label": "XOR2",
+        "x": 440,
+        "y": 140,
+        "n": 2
+      },
+      {
+        "id": "a1",
+        "type": "AND",
+        "label": "AND1",
+        "x": 240,
+        "y": 240,
+        "n": 2
+      },
+      {
+        "id": "a2",
+        "type": "AND",
+        "label": "AND2",
+        "x": 440,
+        "y": 260,
+        "n": 2
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "label": "OR1",
+        "x": 620,
+        "y": 280,
+        "n": 2
+      },
+      {
+        "id": "s",
+        "type": "OUTPUT",
+        "label": "S",
+        "x": 780,
+        "y": 140
+      },
+      {
+        "id": "co",
+        "type": "OUTPUT",
+        "label": "Cout",
+        "x": 780,
+        "y": 280
+      }
+    ],
+    "wires": [
+      {
+        "id": "w7",
+        "from": [
+          "a",
+          "q"
+        ],
+        "to": [
+          "x1",
+          "i0"
+        ]
+      },
+      {
+        "id": "w8",
+        "from": [
+          "b",
+          "q"
+        ],
+        "to": [
+          "x1",
+          "i1"
+        ]
+      },
+      {
+        "id": "w9",
+        "from": [
+          "x1",
+          "y"
+        ],
+        "to": [
+          "x2",
+          "i0"
+        ]
+      },
+      {
+        "id": "w10",
+        "from": [
+          "ci",
+          "q"
+        ],
+        "to": [
+          "x2",
+          "i1"
+        ]
+      },
+      {
+        "id": "w11",
+        "from": [
+          "a",
+          "q"
+        ],
+        "to": [
+          "a1",
+          "i0"
+        ]
+      },
+      {
+        "id": "w12",
+        "from": [
+          "b",
+          "q"
+        ],
+        "to": [
+          "a1",
+          "i1"
+        ]
+      },
+      {
+        "id": "w13",
+        "from": [
+          "x1",
+          "y"
+        ],
+        "to": [
+          "a2",
+          "i0"
+        ]
+      },
+      {
+        "id": "w14",
+        "from": [
+          "ci",
+          "q"
+        ],
+        "to": [
+          "a2",
+          "i1"
+        ]
+      },
+      {
+        "id": "w15",
+        "from": [
+          "a1",
+          "y"
+        ],
+        "to": [
+          "o1",
+          "i0"
+        ]
+      },
+      {
+        "id": "w16",
+        "from": [
+          "a2",
+          "y"
+        ],
+        "to": [
+          "o1",
+          "i1"
+        ]
+      },
+      {
+        "id": "w17",
+        "from": [
+          "x2",
+          "y"
+        ],
+        "to": [
+          "s",
+          "a"
+        ]
+      },
+      {
+        "id": "w18",
+        "from": [
+          "o1",
+          "y"
+        ],
+        "to": [
+          "co",
+          "a"
+        ]
+      }
+    ]
+  },
+  "network": null
+}

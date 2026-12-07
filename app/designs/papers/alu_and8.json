@@ -1,0 +1,183 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "AND8",
+ "description": "8-input AND gate",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "A",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "B",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "in3",
+    "type": "INPUT",
+    "label": "C",
+    "x": 80,
+    "y": 300
+   },
+   {
+    "id": "in4",
+    "type": "INPUT",
+    "label": "D",
+    "x": 80,
+    "y": 410
+   },
+   {
+    "id": "in5",
+    "type": "INPUT",
+    "label": "E",
+    "x": 80,
+    "y": 520
+   },
+   {
+    "id": "in6",
+    "type": "INPUT",
+    "label": "F",
+    "x": 80,
+    "y": 630
+   },
+   {
+    "id": "in7",
+    "type": "INPUT",
+    "label": "G",
+    "x": 80,
+    "y": 740
+   },
+   {
+    "id": "in8",
+    "type": "INPUT",
+    "label": "H",
+    "x": 80,
+    "y": 850
+   },
+   {
+    "id": "g9",
+    "type": "AND",
+    "label": "",
+    "n": 8,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "out10",
+    "type": "OUTPUT",
+    "label": "Y",
+    "x": 590,
+    "y": 80
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i0"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i1"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i2"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "in4",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i3"
+    ]
+   },
+   {
+    "id": "w5",
+    "from": [
+     "in5",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i4"
+    ]
+   },
+   {
+    "id": "w6",
+    "from": [
+     "in6",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i5"
+    ]
+   },
+   {
+    "id": "w7",
+    "from": [
+     "in7",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i6"
+    ]
+   },
+   {
+    "id": "w8",
+    "from": [
+     "in8",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "i7"
+    ]
+   },
+   {
+    "id": "w9",
+    "from": [
+     "g9",
+     "y"
+    ],
+    "to": [
+     "out10",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

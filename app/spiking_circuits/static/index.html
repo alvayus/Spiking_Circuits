@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiking circuits builder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M6 6h10a10 10 0 0 1 0 20H6z%22 fill=%22%23e1d5e7%22 stroke=%22%239673a6%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/circuits.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><path d="M4 7h9a9 9 0 0 1 0 18H4z" fill="#e1d5e7" stroke="#9673a6" stroke-width="2"/><circle cx="25" cy="16" r="4.5" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/><path d="M22 16h-1" stroke="#6c8ebf" stroke-width="2"/></svg>
+    </span>
+    <div>
+      <div class="title">Spiking circuits builder</div>
+      <div class="subtitle">Digital circuits built from spiking neurons</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="design" role="tab"><span class="num">1</span>Design</button>
+    <button class="tab" data-tab="network" role="tab"><span class="num">2</span>Network</button>
+    <button class="tab" data-tab="simulate" role="tab"><span class="num">3</span>Simulate</button>
+    <button class="tab" data-tab="energy" role="tab"><span class="num">4</span><span class="tab-label">Power analysis</span></button>
+  </nav>
+  <div class="topbar-end"><div class="design-name" id="designName" title="The project you are working on"></div></div>
+</header>
+
+<main>
+  <!-- ======================= DESIGN ======================= -->
+  <section id="tab-design" class="tabpane active">
+    <aside class="palette" id="palette" aria-label="Components"></aside>
+    <div class="canvas-wrap">
+      <div class="canvas-tools wrap">
+        <button id="btnNew" class="btn" title="Start an empty project">New</button>
+        <div class="split">
+          <button id="btnOpen" class="btn" title="Open (Ctrl+O)">Open…</button>
+          <button id="btnRecent" class="btn caret" title="Open a recent file or an example" aria-haspopup="menu">▾</button>
+          <div class="menu left" id="recentMenu" role="menu" hidden></div>
+        </div>
+        <button id="btnSave" class="btn">Save</button>
+        <button id="btnSaveAs" class="btn" title="Save in a new file (Ctrl+Shift+S)">Save as…</button>
+        <span id="fileName" class="file-name"></span>
+        <span class="tool-sep"></span>
+        <button class="btn icon" data-undo title="Undo (Ctrl+Z)">↶</button>
+        <button class="btn icon" data-redo title="Redo (Ctrl+Y)">↷</button>
+        <button id="btnDelete" class="btn" title="Delete the selection (Delete)">Delete</button>
+        <button id="btnGrid" class="btn toggle" title="Snap components to the grid while dragging (hold Alt to move freely)">Grid</button>
+        <button id="btnArrange" class="btn" title="Arrange the circuit: inputs on the left, outputs on the right, each component after the ones that feed it">Arrange</button>
+        <button id="btnOptimize" class="btn" title="Optimise the logic: the outputs and flip-flop inputs as Boolean functions, minimised and built again with the gates that give the smallest spiking network">Optimise</button>
+        <button id="btnValues" class="btn toggle" title="Try the circuit: click the inputs to switch them between 0 and 1 and see the value of every wire">Try it</button>
+        <span class="hint" id="canvasHint">Click a component on the left, then click the canvas · Drag from a port to another: new wire · Drag the background: select · Space + drag or right drag: move</span>
+      </div>
+      <svg id="canvas" tabindex="0" aria-label="Circuit canvas">
+        <g id="viewport">
+          <g id="wires"></g>
+          <g id="comps"></g>
+          <g id="overlay"></g>
+          <rect id="band" class="band" style="display:none"/>
+        </g>
+      </svg>
+      <div class="try-bar" id="tryBar" hidden>
+        <span><b>Try it</b> · click an input to switch it</span>
+        <button class="btn small" id="btnEvent" title="Process an input event with these inputs: the flip-flops take their new state">Input event ▸</button>
+        <button class="btn small" id="btnTryReset" title="Every input to 0 and every flip-flop to its initial state">Reset</button>
+        <span class="muted small" id="tryNote"></span>
+      </div>
+      <div class="zoom-bar" id="designZoom"></div>
+    </div>
+    <aside class="panel">
+      <details class="card help" id="helpCard" open>
+        <summary>How to use it</summary>
+        <ol class="note">
+          <li>Click a component in the bar on the left and click the canvas to place it (Shift keeps the tool for several), or drag it onto the canvas.</li>
+          <li>Drag from an output port (right) to an input port (left) to connect them. An output can feed several inputs; an input takes a single wire. Drag the vertical part of a wire to move it.</li>
+          <li>Select a component to rename it, change its number of inputs or its type, or set the initial state of a flip-flop.</li>
+          <li><b>Try it</b> shows the value of every wire for the inputs you choose; <b>Input event</b> updates the flip-flops.</li>
+          <li>Check the spiking network in <b>Network</b> (you can edit it there) and run it in <b>Simulate</b>.</li>
+        </ol>
+        <p class="note">The circuit computes at every <b>input event</b>, a time step in which at least one input spikes (a spike is a 1, no spike a 0). D and JK flip-flops change when their clock C spikes, T flip-flops when T spikes, and SR flip-flops are set-dominant.</p>
+        <details class="shortcuts">
+          <summary>Navigation and shortcuts</summary>
+          <dl>
+            <dt>Drag the background</dt><dd>Select several components</dd>
+            <dt>Shift / Ctrl + click</dt><dd>Add to the selection</dd>
+            <dt>Space + drag, right drag</dt><dd>Move the canvas</dd>
+            <dt>Scroll / Shift + scroll</dt><dd>Move the canvas</dd>
+            <dt>Ctrl + scroll, pinch</dt><dd>Zoom</dd>
+            <dt>Arrows / Shift + arrows</dt><dd>Nudge 1 px / one grid cell</dd>
+            <dt>+ / −</dt><dd>More or fewer inputs of the selected gates</dd>
+            <dt>Ctrl + A</dt><dd>Select all</dd>
+            <dt>Ctrl + C, X, V, D</dt><dd>Copy, cut, paste, duplicate</dd>
+            <dt>Delete</dt><dd>Delete the selection</dd>
+            <dt>Ctrl + Z / Ctrl + Y</dt><dd>Undo / redo</dd>
+            <dt>Esc</dt><dd>Drop the tool, clear the selection</dd>
+            <dt>Ctrl + Shift + H</dt><dd>Fit to window</dd>
+            <dt>Alt while dragging</dt><dd>Ignore the grid</dd>
+          </dl>
+        </details>
+      </details>
+      <div id="inspector"></div>
+      <div class="card">
+        <h3>Summary</h3>
+        <div id="circSummary">—</div>
+        <div id="messages"></div>
+      </div>
+      <div class="card" id="truthCard" hidden>
+        <h3>Truth table</h3>
+        <div id="truthTable"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ======================= NETWORK ======================= -->
+  <section id="tab-network" class="tabpane">
+    <div class="canvas-wrap">
+      <div class="canvas-tools wrap">
+        <button id="btnRegen" class="btn" title="Generate the network from the circuit of the Design tab (any change made here is lost)">From circuit</button>
+        <button id="btnNetNew" class="btn" title="Start an empty network, not tied to the circuit">Empty network</button>
+        <span class="tool-sep"></span>
+        <button class="btn icon" data-undo title="Undo (Ctrl+Z)">↶</button>
+        <button class="btn icon" data-redo title="Redo (Ctrl+Y)">↷</button>
+        <div class="seg tools" id="netTools">
+          <button data-tool="select" class="active" title="Select and move (V)">Select</button>
+          <button data-tool="neuron" title="Add neurons: click the canvas (N)"><i class="ti neuron"></i>Neuron</button>
+          <button data-tool="source" title="Add input spike sources: click the canvas (S)"><i class="ti source"></i>Input</button>
+          <button data-tool="exc" title="Excitatory synapse: drag from one neuron to another (E)"><i class="ti exc"></i>Excitatory</button>
+          <button data-tool="inh" title="Inhibitory synapse: drag from one neuron to another (I)"><i class="ti inh"></i>Inhibitory</button>
+        </div>
+        <div class="split" id="netColorWrap">
+          <button id="btnNetColor" class="btn" title="Colour of the selected neurons, or of the ones you add when nothing is selected" aria-haspopup="menu"><i class="sw-cur"></i>Colour ▾</button>
+          <div class="menu left color-menu" id="netColorMenu" role="menu" hidden></div>
+        </div>
+        <button id="btnNetLayout" class="btn" title="Arrange the network in columns by the step at which each neuron fires">Arrange</button>
+        <button id="btnNetOptimize" class="btn" title="Optimise the network: find what it computes (its outputs for every input event and internal state), minimise that logic and build the smallest network that does the same">Optimise</button>
+        <button id="btnCode" class="btn primary" title="PyNN code that builds this network">PyNN code</button>
+        <div class="split" id="netSaveWrap">
+          <button id="btnNetSave" class="btn" title="Save the diagram as an image" aria-haspopup="menu">Save image ▾</button>
+          <div class="menu left" id="netSaveMenu" role="menu" hidden>
+            <button class="menu-item" data-img="svg"><b>SVG</b><span>Vector image, editable in Inkscape or draw.io</span></button>
+            <button class="menu-item" data-img="png"><b>PNG</b><span>Bitmap at twice the screen size</span></button>
+          </div>
+        </div>
+        <span class="hint" id="netHint"></span>
+      </div>
+      <svg id="netCanvas" class="net2" tabindex="0" aria-label="Spiking network">
+        <defs>
+          <marker id="hExc" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#475569"/></marker>
+          <marker id="hInh" viewBox="0 0 10 10" refX="9.2" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><circle cx="5" cy="5" r="4" fill="#fff" stroke="#b85450" stroke-width="1.6"/></marker>
+          <marker id="hExcS" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#2b6cb0"/></marker>
+          <marker id="hInhS" viewBox="0 0 10 10" refX="9.2" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><circle cx="5" cy="5" r="4" fill="#fff" stroke="#2b6cb0" stroke-width="1.8"/></marker>
+        </defs>
+        <g id="netLayer">
+          <g id="netCols"></g>
+          <g id="netGroups"></g>
+          <g id="netSyns"></g>
+          <g id="netNodes"></g>
+          <path id="netGhost" class="ghost" d=""/>
+          <rect id="netBand" class="band" style="display:none"/>
+        </g>
+      </svg>
+      <div class="empty-state net-empty" id="netEmpty" hidden></div>
+      <div class="zoom-bar" id="netZoom"></div>
+    </div>
+    <aside class="panel">
+      <details class="card help" id="netHelpCard" open>
+        <summary>How to use it</summary>
+        <ol class="note">
+          <li>The network is generated from the circuit with the spiking blocks of the papers. Hover over a neuron to see its synapses; click it to edit it.</li>
+          <li>Edit it with the tools above: <b>Neuron</b> and <b>Input</b> add neurons and spike sources where you click; <b>Excitatory</b> and <b>Inhibitory</b> add a synapse when you drag from one neuron to another. Delete removes the selection.</li>
+          <li>Once edited, the project keeps your network; <b>From circuit</b> generates it again. <b>Empty network</b> starts one from scratch.</li>
+          <li>Every neuron is the same Boolean unit (the logic is designed in <b>Design</b>). To make the network easier to read, give neurons a <b>colour</b>, select several to move them to another time step, put them in a row or space them evenly, and <b>group</b> them in a labelled frame. Ctrl + C, Ctrl + V and Ctrl + D copy, paste and duplicate a selection with its synapses.</li>
+          <li>Mark a neuron as an <b>output</b> to see it in Simulate. A network generated from the circuit (edited or not) is compared there with the circuit.</li>
+          <li>Drag the background to select, Space + drag or right drag to move, Ctrl + scroll to zoom.</li>
+        </ol>
+      </details>
+      <div id="netInspector"></div>
+      <div class="card"><h3>Network</h3><div id="netStatus">—</div><div id="netMessages"></div></div>
+      <div class="card">
+        <h3>Show</h3>
+        <div id="netKinds" class="chk-list"></div>
+        <div class="sub-title">Synapses</div>
+        <div class="chk-list">
+          <label class="chk"><input type="checkbox" id="netExc" checked>
+            <svg class="syn-icon" width="30" height="12"><line x1="1" y1="6" x2="21" y2="6" stroke="#475569" stroke-width="1.5"/><path d="M20,2 L29,6 L20,10 z" fill="#475569"/></svg>Excitatory</label>
+          <label class="chk"><input type="checkbox" id="netInh" checked>
+            <svg class="syn-icon" width="30" height="12"><line x1="1" y1="6" x2="21" y2="6" stroke="#b85450" stroke-width="1.5"/><circle cx="25" cy="6" r="4" fill="#fff" stroke="#b85450" stroke-width="1.6"/></svg>Inhibitory</label>
+          <label class="chk"><input type="checkbox" id="netCols0" checked>Columns by step</label>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ======================= SIMULATE ======================= -->
+  <section id="tab-simulate" class="tabpane">
+    <aside class="panel left">
+      <div class="card">
+        <h3>Simulator</h3>
+        <div id="backendList" class="radio-list"></div>
+        <p class="note">A network generated from the circuit (edited or not) is compared with the circuit itself. <b>Show expected</b> adds below the results the plot of the circuit, without synaptic delays.</p>
+      </div>
+      <div class="card">
+        <h3>Input spikes</h3>
+        <p class="note">Each input of the network has its own spike train. Spikes of different inputs in the same time step form one input event, and the circuit is evaluated at these events. A new random sequence is generated on every run.</p>
+        <label class="field">Time grid <span class="unit">steps</span><input id="grid" type="number" min="1" step="1" placeholder="automatic"></label>
+        <p class="note">Generated spikes fall on multiples of this grid (from the first event), so trains of different inputs can coincide and consecutive events are at least this far apart. Empty: the minimum spacing of the network.<span id="gridNote"></span></p>
+        <div id="inputList" class="input-list"></div>
+        <div id="manualCheck"></div>
+      </div>
+      <details class="card">
+        <summary>Advanced parameters</summary>
+        <label class="field">Simulation time step <span class="unit">ms</span><input id="dt" type="number" min="0.01" step="0.01" value="1"></label>
+        <p class="note">Duration of one step <i>t</i>: synaptic delays are whole steps and input spikes are multiples of it. The neuron time constants (for 1 ms) are scaled with it, so the network behaves the same with any step. SpiNNaker accepts any whole number of microseconds; below 1 ms it runs slower than real time.</p>
+        <label class="field">Total simulation time <span class="unit">ms</span><input id="totalTime" type="number" min="0" step="any" placeholder="automatic"></label>
+        <p class="note">Empty: automatic, the simulation ends 30 time steps after the last input spike. Input spikes at or after the end are left out.</p>
+        <label class="field" id="tsfField">SpiNNaker time scale factor <input id="tsf" type="number" min="1" step="1" placeholder="automatic"></label>
+        <p class="note">SpiNNaker runs this many times slower than real time. Empty: automatic, the smallest factor it supports.<span id="tsfNote"></span></p>
+      </details>
+      <div class="sticky-actions">
+        <button id="btnSimulate" class="btn primary big">▶ Simulate</button>
+        <button id="btnScript" class="btn" title="Stand-alone Python script that runs this simulation, to run on the machine connected to SpiNNaker">PyNN code</button>
+      </div>
+    </aside>
+    <div class="results">
+      <div class="empty-state" id="simEmpty">
+        <h2>Simulate the spiking network</h2>
+        <p>Choose the simulator and how the input spikes are generated, then press <b>Simulate</b>. The network of the Network tab is simulated and, when it comes from the circuit, compared with it.</p>
+      </div>
+      <div id="simOut" hidden>
+        <div id="simMessages"></div>
+        <div id="simDiffs"></div>
+        <div class="card">
+          <div class="raster-head">
+            <h3>Network activity</h3>
+            <div class="raster-ctrl">
+              <label class="chk" id="showExpectedField" title="Plot of the circuit itself below: inputs and outputs at the very step of each input event (no synaptic delays)"><input type="checkbox" id="showExpected" checked> Show expected</label>
+              <label class="chk"><input type="checkbox" id="showAll"> All neurons</label>
+              <label class="zoom">Zoom <input type="range" id="zoom" min="1" max="20" value="1"></label>
+              <div class="split" id="simSaveWrap">
+                <button id="btnSimSave" class="btn small" title="Save the plots as an image" aria-haspopup="menu">Save image ▾</button>
+                <div class="menu" id="simSaveMenu" role="menu" hidden>
+                  <button class="menu-item" data-img="svg"><b>SVG</b><span>Vector image, with the expected plot when it is shown</span></button>
+                  <button class="menu-item" data-img="png"><b>PNG</b><span>Bitmap at twice the screen size</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="raster-scroll" id="rasterScroll"><svg id="raster" class="raster"></svg></div>
+          <div class="legend small">
+            <span><i class="lg bar inp"></i>Inputs</span><span><i class="lg bar op"></i>OP</span>
+            <span><i class="lg bar out"></i>Outputs</span><span><i class="lg bar st"></i>Flip-flops</span>
+            <span class="lg-diff"><i class="lg bar extra"></i>Extra spike</span><span class="lg-diff"><i class="lg bar miss"></i>Missing spike</span>
+          </div>
+          <div id="expectedBox">
+            <h3 class="sub-plot">Expected circuit</h3>
+            <div class="raster-scroll" id="rasterExpScroll"><svg id="rasterExp" class="raster"></svg></div>
+            <div class="legend small">
+              <span><i class="lg bar inp"></i>Inputs</span><span><i class="lg bar out"></i>Output or flip-flop at 1 (ideal circuit, without synaptic delays)</span>
+            </div>
+          </div>
+        </div>
+        <details class="card" id="eventCard">
+          <summary>Detail per input event</summary>
+          <div id="eventTable"></div>
+        </details>
+        <p class="muted small" id="savedTo"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ENERGY ======================= -->
+  <section id="tab-energy" class="tabpane">
+    <header id="energyPrintHead" class="print-head"></header>
+    <div class="results"><div id="energyOut" class="energy-out"></div></div>
+    <aside class="panel">
+      <div class="card">
+        <h3>How it is estimated</h3>
+        <p class="note">Dynamic power of a possible implementation of the network on <b>Dynap-SE</b>, with the energy model of Risi (2022) used for the spiking ALU (Ayuso-Martinez et al., 2025). It applies because spiking logic gates with this architecture have already been implemented on Dynap-SE, even though the network is simulated here with Ideal or SpiNNaker.</p>
+        <div class="formula one"><span><math class="formula-math"><mrow><mi>P</mi><mo>=</mo><munder><mo movablelimits="false">∑</mo><mi>n</mi></munder><msub><mi>r</mi><mi>n</mi></msub><mo>&#x2062;</mo><mo stretchy="false">[</mo><msub><mi>E</mi><mtext>spike</mtext></msub><mo>+</mo><msub><mi>E</mi><mtext>en</mtext></msub></mrow></math></span><span class="cont"><math class="formula-math"><mrow><mo>+</mo><msub><mi>N</mi><mtext>cores</mtext></msub><mo>&#x2062;</mo><mo stretchy="false">(</mo><msub><mi>E</mi><mtext>br</mtext></msub><mo>+</mo><msub><mi>E</mi><mtext>rt</mtext></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>N</mi><mtext>cam-match</mtext></msub><mo>&#x2062;</mo><msub><mi>E</mi><mtext>pulse</mtext></msub><mo stretchy="false">]</mo></mrow></math></span></div>
+        <p class="note"><i>r<sub>n</sub></i>: firing rate of neuron <i>n</i>. <i>N<sub>cam-match</sub></i>: its output synapses. <i>N<sub>cores</sub></i>: 1 if it has output synapses, 0 otherwise. Over a simulation, the number of spikes of each neuron replaces its rate, and the mean power is that energy over the simulated time.</p>
+        <table class="tbl energy-consts"><thead><tr><th>Energy</th><th>Event</th><th class="num">pJ</th></tr></thead><tbody>
+          <tr><td>E<sub>spike</sub></td><td>Generation of a spike</td><td class="num">883</td></tr>
+          <tr><td>E<sub>en</sub></td><td>Encoding of the spike and its destinations</td><td class="num">883</td></tr>
+          <tr><td>E<sub>br</sub></td><td>Broadcast of the spike</td><td class="num">6840</td></tr>
+          <tr><td>E<sub>rt</sub></td><td>Routing of the spike</td><td class="num">360</td></tr>
+          <tr><td>E<sub>pulse</sub></td><td>Pulse extension at each synapse</td><td class="num">324</td></tr>
+        </tbody></table>
+        <p class="note">Measured on Dynap-SE by Moradi et al. (2018). Only the spikes of the neurons are counted, so the result does not depend on the simulator. The spike generators and the static power are left out.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div class="modal" id="codeModal" hidden>
+  <div class="modal-box code-box">
+    <div class="code-head">
+      <div><h2 id="codeTitle">PyNN code</h2><span class="muted small" id="codeName"></span></div>
+      <div class="code-actions">
+        <button class="btn" id="codeCopy">Copy</button>
+        <button class="btn" id="codeDownload">Download .py</button>
+        <button class="btn" id="codeClose">Close</button>
+      </div>
+    </div>
+    <p class="note" id="codeNote"></p>
+    <pre class="code"><code id="codeView"></code></pre>
+  </div>
+</div>
+<div class="modal" id="optModal" hidden>
+  <div class="modal-box opt-box" role="dialog" aria-labelledby="optTitle">
+    <div class="code-head">
+      <div><h2 id="optTitle">Optimise</h2><span class="muted small" id="optSub"></span></div>
+      <div class="code-actions"><button class="btn" id="optClose">Close</button></div>
+    </div>
+    <div id="optBody"></div>
+    <div class="btn-row opt-actions" id="optActions"></div>
+  </div>
+</div>
+<div class="modal" id="fileModal" hidden>
+  <div class="modal-box file-box" role="dialog" aria-labelledby="fileDlgTitle">
+    <h2 id="fileDlgTitle">Open a project</h2>
+    <div class="file-places" id="fileDlgPlaces"></div>
+    <div class="file-path" id="fileDlgPath"></div>
+    <ul class="file-list" id="fileDlgList" tabindex="0"></ul>
+    <label class="field" id="fileDlgNameRow">File name <input id="fileDlgName" spellcheck="false" autocomplete="off"></label>
+    <div class="msg warn" id="fileDlgMsg" hidden></div>
+    <div class="file-foot">
+      <button class="btn" id="fileDlgCancel">Cancel</button>
+      <button class="btn primary" id="fileDlgOk">Open</button>
+    </div>
+  </div>
+</div>
+<div class="busy" id="busy" hidden><div class="spinner"></div><div id="busyText">Simulating…</div>
+  <button class="btn" id="busyCancel" hidden title="Stops the simulation at its next safe point, closing SpiNNaker cleanly">Cancel</button></div>
+<div class="toast" id="toast" hidden></div>
+<script src="static/util.js"></script>
+<script src="static/viewport.js"></script>
+<script src="static/project.js"></script>
+<script src="static/shapes.js"></script>
+<script src="static/design.js"></script>
+<script src="static/arrange.js"></script>
+<script src="static/optimize.js"></script>
+<script src="static/network.js"></script>
+<script src="static/simulate.js"></script>
+<script src="static/energy.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

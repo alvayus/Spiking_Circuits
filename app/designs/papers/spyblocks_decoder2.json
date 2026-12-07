@@ -1,0 +1,306 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "Decoder 2 to 4 with enable",
+ "description": "Dk = E and (S1 S0 == k): E plays the role of the constant spike source",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "E",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "S0",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "in3",
+    "type": "INPUT",
+    "label": "S1",
+    "x": 80,
+    "y": 300
+   },
+   {
+    "id": "g4",
+    "type": "NOT",
+    "label": "",
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "g5",
+    "type": "NOT",
+    "label": "",
+    "x": 250,
+    "y": 190
+   },
+   {
+    "id": "g6",
+    "type": "AND",
+    "label": "",
+    "n": 3,
+    "x": 420,
+    "y": 80
+   },
+   {
+    "id": "out7",
+    "type": "OUTPUT",
+    "label": "D0",
+    "x": 760,
+    "y": 80
+   },
+   {
+    "id": "g8",
+    "type": "AND",
+    "label": "",
+    "n": 3,
+    "x": 420,
+    "y": 190
+   },
+   {
+    "id": "out9",
+    "type": "OUTPUT",
+    "label": "D1",
+    "x": 760,
+    "y": 190
+   },
+   {
+    "id": "g10",
+    "type": "AND",
+    "label": "",
+    "n": 3,
+    "x": 420,
+    "y": 300
+   },
+   {
+    "id": "out11",
+    "type": "OUTPUT",
+    "label": "D2",
+    "x": 760,
+    "y": 300
+   },
+   {
+    "id": "g12",
+    "type": "AND",
+    "label": "",
+    "n": 3,
+    "x": 250,
+    "y": 300
+   },
+   {
+    "id": "out13",
+    "type": "OUTPUT",
+    "label": "D3",
+    "x": 760,
+    "y": 410
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g4",
+     "a"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g5",
+     "a"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g6",
+     "i0"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "g5",
+     "y"
+    ],
+    "to": [
+     "g6",
+     "i1"
+    ]
+   },
+   {
+    "id": "w5",
+    "from": [
+     "g4",
+     "y"
+    ],
+    "to": [
+     "g6",
+     "i2"
+    ]
+   },
+   {
+    "id": "w6",
+    "from": [
+     "g6",
+     "y"
+    ],
+    "to": [
+     "out7",
+     "a"
+    ]
+   },
+   {
+    "id": "w7",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g8",
+     "i0"
+    ]
+   },
+   {
+    "id": "w8",
+    "from": [
+     "g5",
+     "y"
+    ],
+    "to": [
+     "g8",
+     "i1"
+    ]
+   },
+   {
+    "id": "w9",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g8",
+     "i2"
+    ]
+   },
+   {
+    "id": "w10",
+    "from": [
+     "g8",
+     "y"
+    ],
+    "to": [
+     "out9",
+     "a"
+    ]
+   },
+   {
+    "id": "w11",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g10",
+     "i0"
+    ]
+   },
+   {
+    "id": "w12",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g10",
+     "i1"
+    ]
+   },
+   {
+    "id": "w13",
+    "from": [
+     "g4",
+     "y"
+    ],
+    "to": [
+     "g10",
+     "i2"
+    ]
+   },
+   {
+    "id": "w14",
+    "from": [
+     "g10",
+     "y"
+    ],
+    "to": [
+     "out11",
+     "a"
+    ]
+   },
+   {
+    "id": "w15",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g12",
+     "i0"
+    ]
+   },
+   {
+    "id": "w16",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g12",
+     "i1"
+    ]
+   },
+   {
+    "id": "w17",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g12",
+     "i2"
+    ]
+   },
+   {
+    "id": "w18",
+    "from": [
+     "g12",
+     "y"
+    ],
+    "to": [
+     "out13",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

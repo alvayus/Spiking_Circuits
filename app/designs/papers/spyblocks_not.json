@@ -1,0 +1,93 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "NOT with enable",
+ "description": "Y = E and not A: E plays the role of OP, the event signal of the papers",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "E",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "A",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "g3",
+    "type": "NOT",
+    "label": "",
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "g4",
+    "type": "AND",
+    "label": "",
+    "n": 2,
+    "x": 420,
+    "y": 80
+   },
+   {
+    "id": "out5",
+    "type": "OUTPUT",
+    "label": "Y",
+    "x": 760,
+    "y": 80
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g3",
+     "a"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g4",
+     "i0"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "g3",
+     "y"
+    ],
+    "to": [
+     "g4",
+     "i1"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "g4",
+     "y"
+    ],
+    "to": [
+     "out5",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

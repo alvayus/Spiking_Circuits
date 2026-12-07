@@ -1,0 +1,220 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "Full adder",
+ "description": "S = A xor B xor Cin, Cout = majority",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "A",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "B",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "in3",
+    "type": "INPUT",
+    "label": "Cin",
+    "x": 80,
+    "y": 300
+   },
+   {
+    "id": "g4",
+    "type": "XOR",
+    "label": "",
+    "n": 2,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "g5",
+    "type": "XOR",
+    "label": "",
+    "n": 2,
+    "x": 420,
+    "y": 80
+   },
+   {
+    "id": "g6",
+    "type": "AND",
+    "label": "",
+    "n": 2,
+    "x": 250,
+    "y": 190
+   },
+   {
+    "id": "g7",
+    "type": "AND",
+    "label": "",
+    "n": 2,
+    "x": 420,
+    "y": 190
+   },
+   {
+    "id": "g8",
+    "type": "OR",
+    "label": "",
+    "n": 2,
+    "x": 590,
+    "y": 80
+   },
+   {
+    "id": "out9",
+    "type": "OUTPUT",
+    "label": "S",
+    "x": 930,
+    "y": 80
+   },
+   {
+    "id": "out10",
+    "type": "OUTPUT",
+    "label": "Cout",
+    "x": 930,
+    "y": 190
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g4",
+     "i0"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g4",
+     "i1"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "g4",
+     "y"
+    ],
+    "to": [
+     "g5",
+     "i0"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g5",
+     "i1"
+    ]
+   },
+   {
+    "id": "w5",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g6",
+     "i0"
+    ]
+   },
+   {
+    "id": "w6",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g6",
+     "i1"
+    ]
+   },
+   {
+    "id": "w7",
+    "from": [
+     "g4",
+     "y"
+    ],
+    "to": [
+     "g7",
+     "i0"
+    ]
+   },
+   {
+    "id": "w8",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g7",
+     "i1"
+    ]
+   },
+   {
+    "id": "w9",
+    "from": [
+     "g6",
+     "y"
+    ],
+    "to": [
+     "g8",
+     "i0"
+    ]
+   },
+   {
+    "id": "w10",
+    "from": [
+     "g7",
+     "y"
+    ],
+    "to": [
+     "g8",
+     "i1"
+    ]
+   },
+   {
+    "id": "w11",
+    "from": [
+     "g5",
+     "y"
+    ],
+    "to": [
+     "out9",
+     "a"
+    ]
+   },
+   {
+    "id": "w12",
+    "from": [
+     "g8",
+     "y"
+    ],
+    "to": [
+     "out10",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

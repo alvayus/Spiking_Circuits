@@ -1,0 +1,93 @@
+{
+  "format": "spiking-circuits",
+  "version": 1,
+  "name": "SR flip-flop",
+  "description": "A set-dominant SR flip-flop: Q shows its state, NotQ its complement read at every event",
+  "circuit": {
+    "components": [
+      {
+        "id": "s",
+        "type": "INPUT",
+        "label": "Set",
+        "x": 80,
+        "y": 100
+      },
+      {
+        "id": "r",
+        "type": "INPUT",
+        "label": "Reset",
+        "x": 80,
+        "y": 200
+      },
+      {
+        "id": "f",
+        "type": "SR",
+        "label": "FF1",
+        "x": 280,
+        "y": 150,
+        "init": 0
+      },
+      {
+        "id": "q",
+        "type": "OUTPUT",
+        "label": "Q",
+        "x": 480,
+        "y": 130
+      },
+      {
+        "id": "qp",
+        "type": "OUTPUT",
+        "label": "NotQ",
+        "x": 480,
+        "y": 240
+      }
+    ],
+    "wires": [
+      {
+        "id": "w31",
+        "from": [
+          "s",
+          "q"
+        ],
+        "to": [
+          "f",
+          "s"
+        ]
+      },
+      {
+        "id": "w32",
+        "from": [
+          "r",
+          "q"
+        ],
+        "to": [
+          "f",
+          "r"
+        ]
+      },
+      {
+        "id": "w33",
+        "from": [
+          "f",
+          "q"
+        ],
+        "to": [
+          "q",
+          "a"
+        ]
+      },
+      {
+        "id": "w34",
+        "from": [
+          "f",
+          "qn"
+        ],
+        "to": [
+          "qp",
+          "a"
+        ]
+      }
+    ]
+  },
+  "network": null
+}

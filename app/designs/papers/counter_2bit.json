@@ -1,0 +1,124 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "2-bit counter",
+ "description": "Counts the spikes of Count (synchronous, T flip-flops)",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "Count",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "ff2",
+    "type": "T",
+    "label": "FF0",
+    "init": 0,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "g3",
+    "type": "AND",
+    "label": "",
+    "n": 2,
+    "x": 420,
+    "y": 80
+   },
+   {
+    "id": "ff4",
+    "type": "T",
+    "label": "FF1",
+    "init": 0,
+    "x": 590,
+    "y": 80
+   },
+   {
+    "id": "out5",
+    "type": "OUTPUT",
+    "label": "Q0",
+    "x": 930,
+    "y": 80
+   },
+   {
+    "id": "out6",
+    "type": "OUTPUT",
+    "label": "Q1",
+    "x": 930,
+    "y": 190
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "ff2",
+     "t"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g3",
+     "i0"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "ff2",
+     "q"
+    ],
+    "to": [
+     "g3",
+     "i1"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "g3",
+     "y"
+    ],
+    "to": [
+     "ff4",
+     "t"
+    ]
+   },
+   {
+    "id": "w5",
+    "from": [
+     "ff2",
+     "q"
+    ],
+    "to": [
+     "out5",
+     "a"
+    ]
+   },
+   {
+    "id": "w6",
+    "from": [
+     "ff4",
+     "q"
+    ],
+    "to": [
+     "out6",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

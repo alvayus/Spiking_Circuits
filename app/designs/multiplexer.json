@@ -1,0 +1,218 @@
+{
+  "format": "spiking-circuits",
+  "version": 1,
+  "name": "2-to-1 multiplexer with gates",
+  "description": "Y = A when S is 0, B when S is 1, built with gates (Y) and with the MUX component (Y2)",
+  "circuit": {
+    "components": [
+      {
+        "id": "a",
+        "type": "INPUT",
+        "label": "A",
+        "x": 80,
+        "y": 100
+      },
+      {
+        "id": "b",
+        "type": "INPUT",
+        "label": "B",
+        "x": 80,
+        "y": 200
+      },
+      {
+        "id": "s",
+        "type": "INPUT",
+        "label": "S",
+        "x": 80,
+        "y": 320
+      },
+      {
+        "id": "n",
+        "type": "NOT",
+        "label": "NOT1",
+        "x": 220,
+        "y": 320
+      },
+      {
+        "id": "g1",
+        "type": "AND",
+        "label": "AND1",
+        "x": 380,
+        "y": 120,
+        "n": 2
+      },
+      {
+        "id": "g2",
+        "type": "AND",
+        "label": "AND2",
+        "x": 380,
+        "y": 240,
+        "n": 2
+      },
+      {
+        "id": "o",
+        "type": "OR",
+        "label": "OR1",
+        "x": 540,
+        "y": 180,
+        "n": 2
+      },
+      {
+        "id": "y",
+        "type": "OUTPUT",
+        "label": "Y",
+        "x": 700,
+        "y": 180
+      },
+      {
+        "id": "m",
+        "type": "MUX",
+        "label": "MUX1",
+        "x": 380,
+        "y": 420
+      },
+      {
+        "id": "y2",
+        "type": "OUTPUT",
+        "label": "Y2",
+        "x": 700,
+        "y": 420
+      }
+    ],
+    "wires": [
+      {
+        "id": "w19",
+        "from": [
+          "a",
+          "q"
+        ],
+        "to": [
+          "g1",
+          "i0"
+        ]
+      },
+      {
+        "id": "w20",
+        "from": [
+          "n",
+          "y"
+        ],
+        "to": [
+          "g1",
+          "i1"
+        ]
+      },
+      {
+        "id": "w21",
+        "from": [
+          "s",
+          "q"
+        ],
+        "to": [
+          "n",
+          "a"
+        ]
+      },
+      {
+        "id": "w22",
+        "from": [
+          "b",
+          "q"
+        ],
+        "to": [
+          "g2",
+          "i0"
+        ]
+      },
+      {
+        "id": "w23",
+        "from": [
+          "s",
+          "q"
+        ],
+        "to": [
+          "g2",
+          "i1"
+        ]
+      },
+      {
+        "id": "w24",
+        "from": [
+          "g1",
+          "y"
+        ],
+        "to": [
+          "o",
+          "i0"
+        ]
+      },
+      {
+        "id": "w25",
+        "from": [
+          "g2",
+          "y"
+        ],
+        "to": [
+          "o",
+          "i1"
+        ]
+      },
+      {
+        "id": "w26",
+        "from": [
+          "o",
+          "y"
+        ],
+        "to": [
+          "y",
+          "a"
+        ]
+      },
+      {
+        "id": "w27",
+        "from": [
+          "a",
+          "q"
+        ],
+        "to": [
+          "m",
+          "a"
+        ]
+      },
+      {
+        "id": "w28",
+        "from": [
+          "b",
+          "q"
+        ],
+        "to": [
+          "m",
+          "b"
+        ]
+      },
+      {
+        "id": "w29",
+        "from": [
+          "s",
+          "q"
+        ],
+        "to": [
+          "m",
+          "s"
+        ]
+      },
+      {
+        "id": "w30",
+        "from": [
+          "m",
+          "y"
+        ],
+        "to": [
+          "y2",
+          "a"
+        ]
+      }
+    ]
+  },
+  "network": null
+}

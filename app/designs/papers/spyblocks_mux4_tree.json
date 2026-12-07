@@ -1,0 +1,193 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "Multiplexer 4:1 (tree of 2:1 multiplexers)",
+ "description": "Y = I[S1 S0]",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "I0",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "I1",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "in3",
+    "type": "INPUT",
+    "label": "I2",
+    "x": 80,
+    "y": 300
+   },
+   {
+    "id": "in4",
+    "type": "INPUT",
+    "label": "I3",
+    "x": 80,
+    "y": 410
+   },
+   {
+    "id": "in5",
+    "type": "INPUT",
+    "label": "S0",
+    "x": 80,
+    "y": 520
+   },
+   {
+    "id": "in6",
+    "type": "INPUT",
+    "label": "S1",
+    "x": 80,
+    "y": 630
+   },
+   {
+    "id": "g7",
+    "type": "MUX",
+    "label": "",
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "g8",
+    "type": "MUX",
+    "label": "",
+    "x": 250,
+    "y": 190
+   },
+   {
+    "id": "g9",
+    "type": "MUX",
+    "label": "",
+    "x": 420,
+    "y": 80
+   },
+   {
+    "id": "out10",
+    "type": "OUTPUT",
+    "label": "Y",
+    "x": 760,
+    "y": 80
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g7",
+     "a"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g7",
+     "b"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "in5",
+     "q"
+    ],
+    "to": [
+     "g7",
+     "s"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g8",
+     "a"
+    ]
+   },
+   {
+    "id": "w5",
+    "from": [
+     "in4",
+     "q"
+    ],
+    "to": [
+     "g8",
+     "b"
+    ]
+   },
+   {
+    "id": "w6",
+    "from": [
+     "in5",
+     "q"
+    ],
+    "to": [
+     "g8",
+     "s"
+    ]
+   },
+   {
+    "id": "w7",
+    "from": [
+     "g7",
+     "y"
+    ],
+    "to": [
+     "g9",
+     "a"
+    ]
+   },
+   {
+    "id": "w8",
+    "from": [
+     "g8",
+     "y"
+    ],
+    "to": [
+     "g9",
+     "b"
+    ]
+   },
+   {
+    "id": "w9",
+    "from": [
+     "in6",
+     "q"
+    ],
+    "to": [
+     "g9",
+     "s"
+    ]
+   },
+   {
+    "id": "w10",
+    "from": [
+     "g9",
+     "y"
+    ],
+    "to": [
+     "out10",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

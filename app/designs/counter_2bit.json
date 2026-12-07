@@ -1,0 +1,124 @@
+{
+  "format": "spiking-circuits",
+  "version": 1,
+  "name": "2-bit counter",
+  "description": "Counts the spikes of Count with T flip-flops: Q1 Q0 = 00, 01, 10, 11, 00...",
+  "circuit": {
+    "components": [
+      {
+        "id": "c",
+        "type": "INPUT",
+        "label": "Count",
+        "x": 80,
+        "y": 160
+      },
+      {
+        "id": "f0",
+        "type": "T",
+        "label": "FF0",
+        "x": 280,
+        "y": 120,
+        "init": 0
+      },
+      {
+        "id": "g",
+        "type": "AND",
+        "label": "AND1",
+        "x": 460,
+        "y": 240,
+        "n": 2
+      },
+      {
+        "id": "f1",
+        "type": "T",
+        "label": "FF1",
+        "x": 640,
+        "y": 240,
+        "init": 0
+      },
+      {
+        "id": "q0",
+        "type": "OUTPUT",
+        "label": "Q0",
+        "x": 460,
+        "y": 80
+      },
+      {
+        "id": "q1",
+        "type": "OUTPUT",
+        "label": "Q1",
+        "x": 820,
+        "y": 240
+      }
+    ],
+    "wires": [
+      {
+        "id": "w35",
+        "from": [
+          "c",
+          "q"
+        ],
+        "to": [
+          "f0",
+          "t"
+        ]
+      },
+      {
+        "id": "w36",
+        "from": [
+          "c",
+          "q"
+        ],
+        "to": [
+          "g",
+          "i0"
+        ]
+      },
+      {
+        "id": "w37",
+        "from": [
+          "f0",
+          "q"
+        ],
+        "to": [
+          "g",
+          "i1"
+        ]
+      },
+      {
+        "id": "w38",
+        "from": [
+          "g",
+          "y"
+        ],
+        "to": [
+          "f1",
+          "t"
+        ]
+      },
+      {
+        "id": "w39",
+        "from": [
+          "f0",
+          "q"
+        ],
+        "to": [
+          "q0",
+          "a"
+        ]
+      },
+      {
+        "id": "w40",
+        "from": [
+          "f1",
+          "q"
+        ],
+        "to": [
+          "q1",
+          "a"
+        ]
+      }
+    ]
+  },
+  "network": null
+}

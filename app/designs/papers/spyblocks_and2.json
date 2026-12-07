@@ -1,0 +1,75 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "AND2",
+ "description": "2-input AND gate",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "A",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "B",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "g3",
+    "type": "AND",
+    "label": "",
+    "n": 2,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "out4",
+    "type": "OUTPUT",
+    "label": "Y",
+    "x": 590,
+    "y": 80
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g3",
+     "i0"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g3",
+     "i1"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "g3",
+     "y"
+    ],
+    "to": [
+     "out4",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

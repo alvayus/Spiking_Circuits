@@ -1,0 +1,92 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "Multiplexer 2:1",
+ "description": "Y = S ? I1 : I0",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "I0",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "I1",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "in3",
+    "type": "INPUT",
+    "label": "S",
+    "x": 80,
+    "y": 300
+   },
+   {
+    "id": "g4",
+    "type": "MUX",
+    "label": "",
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "out5",
+    "type": "OUTPUT",
+    "label": "Y",
+    "x": 590,
+    "y": 80
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "g4",
+     "a"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g4",
+     "b"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g4",
+     "s"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "g4",
+     "y"
+    ],
+    "to": [
+     "out5",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

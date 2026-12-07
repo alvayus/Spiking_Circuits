@@ -1,0 +1,137 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "Encoder 4 to 2",
+ "description": "Y1 Y0 = index of the input that spikes (one at a time)",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "I0",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "I1",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "in3",
+    "type": "INPUT",
+    "label": "I2",
+    "x": 80,
+    "y": 300
+   },
+   {
+    "id": "in4",
+    "type": "INPUT",
+    "label": "I3",
+    "x": 80,
+    "y": 410
+   },
+   {
+    "id": "g5",
+    "type": "OR",
+    "label": "",
+    "n": 2,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "out6",
+    "type": "OUTPUT",
+    "label": "Y0",
+    "x": 590,
+    "y": 80
+   },
+   {
+    "id": "g7",
+    "type": "OR",
+    "label": "",
+    "n": 2,
+    "x": 250,
+    "y": 190
+   },
+   {
+    "id": "out8",
+    "type": "OUTPUT",
+    "label": "Y1",
+    "x": 590,
+    "y": 190
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "g5",
+     "i0"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in4",
+     "q"
+    ],
+    "to": [
+     "g5",
+     "i1"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "g5",
+     "y"
+    ],
+    "to": [
+     "out6",
+     "a"
+    ]
+   },
+   {
+    "id": "w4",
+    "from": [
+     "in3",
+     "q"
+    ],
+    "to": [
+     "g7",
+     "i0"
+    ]
+   },
+   {
+    "id": "w5",
+    "from": [
+     "in4",
+     "q"
+    ],
+    "to": [
+     "g7",
+     "i1"
+    ]
+   },
+   {
+    "id": "w6",
+    "from": [
+     "g7",
+     "y"
+    ],
+    "to": [
+     "out8",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

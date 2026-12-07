@@ -1,0 +1,75 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "SR latch",
+ "description": "set-dominant",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "S",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "R",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "ff3",
+    "type": "SR",
+    "label": "L",
+    "init": 0,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "out4",
+    "type": "OUTPUT",
+    "label": "Q",
+    "x": 590,
+    "y": 80
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "ff3",
+     "s"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "ff3",
+     "r"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "ff3",
+     "q"
+    ],
+    "to": [
+     "out4",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}

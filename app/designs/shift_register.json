@@ -1,0 +1,171 @@
+{
+  "format": "spiking-circuits",
+  "version": 1,
+  "name": "3-bit shift register",
+  "description": "At every Clock spike the bits move one place: FF0 takes Data, FF1 takes FF0, FF2 takes FF1",
+  "circuit": {
+    "components": [
+      {
+        "id": "d",
+        "type": "INPUT",
+        "label": "Data",
+        "x": 80,
+        "y": 100
+      },
+      {
+        "id": "k",
+        "type": "INPUT",
+        "label": "Clock",
+        "x": 80,
+        "y": 260
+      },
+      {
+        "id": "f0",
+        "type": "D",
+        "label": "FF0",
+        "x": 260,
+        "y": 140,
+        "init": 0
+      },
+      {
+        "id": "f1",
+        "type": "D",
+        "label": "FF1",
+        "x": 440,
+        "y": 140,
+        "init": 0
+      },
+      {
+        "id": "f2",
+        "type": "D",
+        "label": "FF2",
+        "x": 620,
+        "y": 140,
+        "init": 0
+      },
+      {
+        "id": "q0",
+        "type": "OUTPUT",
+        "label": "Q0",
+        "x": 300,
+        "y": 300
+      },
+      {
+        "id": "q1",
+        "type": "OUTPUT",
+        "label": "Q1",
+        "x": 480,
+        "y": 300
+      },
+      {
+        "id": "q2",
+        "type": "OUTPUT",
+        "label": "Q2",
+        "x": 800,
+        "y": 140
+      }
+    ],
+    "wires": [
+      {
+        "id": "w41",
+        "from": [
+          "d",
+          "q"
+        ],
+        "to": [
+          "f0",
+          "d"
+        ]
+      },
+      {
+        "id": "w42",
+        "from": [
+          "k",
+          "q"
+        ],
+        "to": [
+          "f0",
+          "c"
+        ]
+      },
+      {
+        "id": "w43",
+        "from": [
+          "f0",
+          "q"
+        ],
+        "to": [
+          "f1",
+          "d"
+        ]
+      },
+      {
+        "id": "w44",
+        "from": [
+          "k",
+          "q"
+        ],
+        "to": [
+          "f1",
+          "c"
+        ]
+      },
+      {
+        "id": "w45",
+        "from": [
+          "f1",
+          "q"
+        ],
+        "to": [
+          "f2",
+          "d"
+        ]
+      },
+      {
+        "id": "w46",
+        "from": [
+          "k",
+          "q"
+        ],
+        "to": [
+          "f2",
+          "c"
+        ]
+      },
+      {
+        "id": "w47",
+        "from": [
+          "f0",
+          "q"
+        ],
+        "to": [
+          "q0",
+          "a"
+        ]
+      },
+      {
+        "id": "w48",
+        "from": [
+          "f1",
+          "q"
+        ],
+        "to": [
+          "q1",
+          "a"
+        ]
+      },
+      {
+        "id": "w49",
+        "from": [
+          "f2",
+          "q"
+        ],
+        "to": [
+          "q2",
+          "a"
+        ]
+      }
+    ]
+  },
+  "network": null
+}

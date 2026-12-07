@@ -1,0 +1,75 @@
+{
+ "format": "spiking-circuits",
+ "version": 1,
+ "name": "D latch",
+ "description": "",
+ "circuit": {
+  "components": [
+   {
+    "id": "in1",
+    "type": "INPUT",
+    "label": "D",
+    "x": 80,
+    "y": 80
+   },
+   {
+    "id": "in2",
+    "type": "INPUT",
+    "label": "C",
+    "x": 80,
+    "y": 190
+   },
+   {
+    "id": "ff3",
+    "type": "D",
+    "label": "L",
+    "init": 0,
+    "x": 250,
+    "y": 80
+   },
+   {
+    "id": "out4",
+    "type": "OUTPUT",
+    "label": "Q",
+    "x": 590,
+    "y": 80
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "in1",
+     "q"
+    ],
+    "to": [
+     "ff3",
+     "d"
+    ]
+   },
+   {
+    "id": "w2",
+    "from": [
+     "in2",
+     "q"
+    ],
+    "to": [
+     "ff3",
+     "c"
+    ]
+   },
+   {
+    "id": "w3",
+    "from": [
+     "ff3",
+     "q"
+    ],
+    "to": [
+     "out4",
+     "a"
+    ]
+   }
+  ]
+ },
+ "network": null
+}
