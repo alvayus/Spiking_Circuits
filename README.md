@@ -5,6 +5,11 @@ neural networks (SNNs) that run with PyNN, on the built-in ideal simulator or on
 It extends the application of the spiking finite state machines work (Simple_FSM) from FSMs
 to any digital circuit: logic gates, multiplexers and flip-flops.
 
+**Try it online:** https://alvayus.github.io/Spiking_Circuits/ — the same application running
+in the browser with Pyodide (Design, Network, Optimise, Simulate with the ideal simulator and
+Power analysis). PyNN simulators and SpiNNaker need the local installation. The site is built by
+`app/build_web.py` and published by `.github/workflows/pages.yml` on every push to `main`.
+
 The networks follow the spiking Boolean paradigm of the spiking ALU and spiking FSM papers:
 every synapse has weight 1 and a delay of one time step, a neuron never receives two
 excitatory spikes in the same step, and no constant spike source is needed.
